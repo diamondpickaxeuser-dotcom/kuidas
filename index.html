@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ploki Pesa - Minecraft Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 100%);
+            color: #ecf0f1;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: rgba(10, 20, 15, 0.95);
+            border-bottom: 3px solid #4caf50;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #4caf50;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #a9d96b;
+            font-style: italic;
+        }
+
+        nav {
+            background: rgba(10, 20, 15, 0.98);
+            padding: 1rem 0;
+            border-bottom: 2px solid #4caf50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #a9d96b;
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #4caf50;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #4caf50;
+            padding-left: 1rem;
+        }
+
+        .welcome-box {
+            background: rgba(76, 175, 80, 0.1);
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .command-card {
+            background: rgba(45, 90, 61, 0.8);
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .command-card:hover {
+            background: rgba(76, 175, 80, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .command-title {
+            font-size: 1.3rem;
+            color: #a9d96b;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .command-syntax {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            color: #4caf50;
+            word-break: break-all;
+            border-left: 3px solid #4caf50;
+        }
+
+        .step {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-radius: 4px;
+            border-left: 3px solid #a9d96b;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #4caf50;
+            color: #0a140f;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.8rem;
+        }
+
+        .info-box {
+            background: rgba(76, 175, 80, 0.05);
+            border-left: 4px solid #4caf50;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        footer {
+            background: rgba(10, 20, 15, 0.95);
+            border-top: 3px solid #4caf50;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            color: #a9d96b;
+        }
+
+        .highlight {
+            color: #a9d96b;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 1rem 0;
+            }
+
+            .commands-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎮 PLOKI PESA</h1>
+            <p class="tagline">Ehita oma impeeriumi ja kaitse oma maad</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#avaleht">Avaleht</a></li>
+            <li><a href="#käsud">Käsud</a></li>
+            <li><a href="#juhend">Juhend</a></li>
+            <li><a href="#info">Teave</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section id="avaleht">
+            <div class="welcome-box">
+                <h2>Tere tulemast Ploki Pesasse!</h2>
+                <p>Ploki Pesa on ühine Minecraft server, kus saad omandada oma maad ja ehitada midagi imelist! Kasuta lihtsaid käske, et valida ja kaitseda oma territoorium.</p>
+                <p>Alusta kohe <span class="highlight">maakonna valimisega</span> ja hakka oma impeeriumit ehitama!</p>
+            </div>
+        </section>
+
+        <section id="käsud">
+            <h2>Maa-käsud</h2>
+            <p style="margin-bottom: 2rem;">Allpool on kõik käsud, mida sa vajad oma maa valimiseks ja omandamiseks. Käsud on lihtsad ja kõik saavad neid kasutada!</p>
+            
+            <div class="commands-grid">
+                <div class="command-card">
+                    <div class="command-title">1. Maa Valimine</div>
+                    <p>Alusta maa valimist valikutööriistaga.</p>
+                    <div class="command-syntax">/land select</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #a9d96b;">Pärast seda käsku saad valikutööriistad, millega saad oma maad täpselt valida.</p>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">2. Maa Loomine</div>
+                    <p>Looge oma valitud maa järgi uus maakond.</p>
+                    <div class="command-syntax">/land create</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #a9d96b;">Kui oled oma maa valinud käsuga <span class="highlight">/land select</span>, saad selle luua.</p>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">3. Maa Omandamine</div>
+                    <p>Omanda oma valitud maa ressurss-ID abil.</p>
+                    <div class="command-syntax">/land claim [maa_id]</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #a9d96b;">Käsk <span class="highlight">/land create</span> annab sulle maa-ID, mida tuleb siin kasutada.</p>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">4. Juhuslik Teleport</div>
+                    <p>Telepordi endile juhuslikule kohale maailmas.</p>
+                    <div class="command-syntax">/rtp</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #a9d96b;">Kasuta seda käsku, et leida uus ja spannav paik, kuhu ehitada!</p>
+                </div>
+
+                <div class="command-card">
+                    <div class="command-title">5. Maa Usaldamine</div>
+                    <p>Luba teistel mängijatel sinu maad ehitada ja muuta.</p>
+                    <div class="command-syntax">/land trust [maa_id] [mängija_nimi]</div>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #a9d96b;">Asenda <span class="highlight">[maa_id]</span> oma maakonna ID-ga ja <span class="highlight">[mängija_nimi]</span> selle mängija nimega, kellele soovid usaldada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="juhend">
+            <h2>Sammsammise Juhend</h2>
+            <p style="margin-bottom: 2rem;">Järgi neid samme, et edukalt oma maad omandada:</p>
+
+            <div style="background: rgba(45, 90, 61, 0.6); border-radius: 8px; padding: 2rem;">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Käsu kirjutamine:</strong> Kirjuta mängus chat'isse: <span class="command-syntax" style="display: inline-block; padding: 0.3rem 0.8rem; margin: 0;">/land select</span>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Valikutööriistad:</strong> Pärast käsku saad spetsiaalsed tööriistad (nt kirvid), millega saad maastikku valida.
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Maa valimine:</strong> Klõpsa oma soovitud maa esimesele ja teisele nurgale, et valida ristkülik, mis katab su maakonna.
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Maa loomine:</strong> Kui oled oma maa valinud, kirjuta: <span class="command-syntax" style="display: inline-block; padding: 0.3rem 0.8rem; margin: 0;">/land create</span>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <strong>ID vastu võtmine:</strong> Server annab sulle maa-ID numbri (nt "Land ID: 42").
+                </div>
+
+                <div class="step">
+                    <span class="step-number">6</span>
+                    <strong>Lõplik omandamine:</strong> Kasuta käsku koos oma ID-ga: <span class="command-syntax" style="display: inline-block; padding: 0.3rem 0.8rem; margin: 0;">/land claim 42</span>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">✓</span>
+                    <strong style="color: #a9d96b;">Valmis!</strong> Su maa on nüüd omandatud ja kaitstud! Teised ei saa seda kahjustada.
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Näpunäide:</strong> Veendu, et valid piisavalt suure ala. Mida suurem on sinu valitud ala, seda rohkem maad sa omandad!
+            </div>
+
+            <div class="info-box">
+                <strong>⚠️ Oluline:</strong> Enne /land create käsku veendu, et su valik on täpselt sealkohal, kus soovid ehitada. Pärast loomist on seda raske muuta!
+            </div>
+        </section>
+
+        <section id="info">
+            <h2>Rohkem Infot</h2>
+            <div class="welcome-box">
+                <h3 style="color: #4caf50; margin-bottom: 1rem;">Miks Ploki Pesa?</h3>
+                <p style="margin-bottom: 1rem;">Ploki Pesa on loodud selleks, et mängijad saaksid:</p>
+                <p>✅ <span class="highlight">Turvalise paiga</span> ehitamiseks - oma maad ei saa teised kahjustada<br>
+                ✅ <span class="highlight">Oma imperiumit</span> arendada - olles turvalised oma investeeringutest<br>
+                ✅ <span class="highlight">Kogukonda</span> ehitada - paljude teiste mängijatega interakteeruda<br>
+                ✅ <span class="highlight">Loovusega</span> esineda - ehitada ilma kartuseta<br></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ploki Pesa Minecraft Server | Ehita, kaitse, arenda</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #ecf0f1;">Ühenduses jääda oma impeeriumiga!</p>
+        </div>
+    </footer>
+</body>
+</html>
